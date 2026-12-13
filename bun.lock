@@ -5,7 +5,7 @@
     "": {
       "name": "frontend-template",
       "dependencies": {
-        "@ensdomains/ensjs": "^5.2.12",
+        "@ensdomains/ensjs": "^5.4.3",
         "@fontsource-variable/geist-mono": "^5.3.0",
         "@fontsource-variable/inter-tight": "^5.3.0",
         "@fontsource-variable/newsreader": "^5.3.0",
@@ -49,9 +49,9 @@
 
     "@ensdomains/content-hash": ["@ensdomains/content-hash@3.2.0", "", { "dependencies": { "@multiformats/sha3": "^4.0.0", "multiformats": "^13.0.0" } }, "sha512-xEdNeqVJ2TUbWAkvYfz9DKGPt5P1bLe/gshsokhezY7Dc21/p3lg4JCEboMrgbPFRmxRGrmCcpuYpn5R/e7fwQ=="],
 
-    "@ensdomains/ensjs": ["@ensdomains/ensjs@5.3.1", "", { "dependencies": { "@adraffy/ens-normalize": "1.10.1", "@ensdomains/address-encoder": "2.0.1", "@ensdomains/content-hash": "3.2.0", "@ensdomains/ensjs-abi": "5.0.5", "cborg": "^6.2.1", "dns-packet": "^5.6.1", "ts-pattern": "^5.9.2" }, "peerDependencies": { "@ensdomains/dnsprovejs": "^0.5.4 || ^1.0.0", "graphql": "^16.0.0 || ^17.0.0", "viem": "^2.9.2" }, "optionalPeers": ["@ensdomains/dnsprovejs", "graphql"] }, "sha512-nT52r/6uSeHsum61Mxy4/rRoFuxUrQ8D/hCTWk5KjREpFR5P3eZ4Vp0/QOjDsc5s5qxT3aZ0fG762meB+1cPuQ=="],
+    "@ensdomains/ensjs": ["@ensdomains/ensjs@5.4.3", "", { "dependencies": { "@adraffy/ens-normalize": "1.10.1", "@ensdomains/address-encoder": "2.0.1", "@ensdomains/content-hash": "3.2.0", "@ensdomains/ensjs-abi": "5.0.6", "cborg": "^6.2.1", "dns-packet": "^5.6.1", "ts-pattern": "^5.9.2" }, "peerDependencies": { "@ensdomains/dnsprovejs": "^0.5.4 || ^1.0.0", "graphql": "^16.0.0 || ^17.0.0", "viem": "^2.9.2" }, "optionalPeers": ["@ensdomains/dnsprovejs", "graphql"] }, "sha512-UUTEZcQY+IoIO16+HtDeAMLViBGtDwuEnVu0jtld8b+65Bu/00RAJtXICz5WTC5FW9VpcDWWaNZgfcWDU57OWQ=="],
 
-    "@ensdomains/ensjs-abi": ["@ensdomains/ensjs-abi@5.0.5", "", {}, "sha512-vGRrWLVsrbA1Gi8aZejzZ2uz2KIdKva0bsICXjgklPg1NCSs7s3nD80hEc7TRux/qBqTSYhhS0vtrPu6eTQBvA=="],
+    "@ensdomains/ensjs-abi": ["@ensdomains/ensjs-abi@5.0.6", "", {}, "sha512-h0G7KHKsgXjhS4CZfYZtnNU8s4gjyw9oEIMZ9rIw06z7S7L2B+WEOKUAUlNFxTHtv43L6lHj+HEG/ZGuNpcBDw=="],
 
     "@fontsource-variable/geist-mono": ["@fontsource-variable/geist-mono@5.3.0", "", {}, "sha512-vBbuwDEo9AkrqADMXOrlAR3DFcJi4/JxeuU43FoiQERnNwsfXNnvxvReZG02cQKmyk4DZkZdBZX3oTDvy2zBAw=="],
 

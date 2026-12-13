@@ -13,7 +13,7 @@
     "check": "oxfmt --check && oxlint && tsc -b"
   },
   "dependencies": {
-    "@ensdomains/ensjs": "^5.2.12",
+    "@ensdomains/ensjs": "^5.4.3",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@fontsource-variable/inter-tight": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
