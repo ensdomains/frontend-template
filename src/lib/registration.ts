@@ -117,10 +117,6 @@ export const PAYMENT_TOKENS: Record<EnsChainId, readonly PaymentTokenInfo[]> = {
   ],
 }
 
-export function getPaymentTokens(chainId: EnsChainId) {
-  return PAYMENT_TOKENS[chainId]
-}
-
 /** The token's details on this network, or undefined if it isn't offered */
 export function getPaymentToken(chainId: EnsChainId, id: string) {
   return PAYMENT_TOKENS[chainId].find((t) => t.id === id)
@@ -437,9 +433,6 @@ export async function getRegistrationCalls(
   const registerWrite = registerNameWriteParameters(sender, params)
 
   return {
-    resolver: resolver.address,
-    /** The hash committed to in `commit`, and revealed by `register` */
-    commitment: commitWrite.args[0],
     price: total,
     paymentToken,
     setup: [
@@ -586,19 +579,17 @@ export function getSetPrimaryNameCall(
 // -----------------------------------------------------------------------------
 
 /** Errors the registrar (and the tokens it calls) can revert with */
-const registrationErrors = [
-  ...parseAbi([
-    'error CommitmentTooNew(bytes32 commitment, uint64 validFrom, uint64 blockTimestamp)',
-    'error CommitmentTooOld(bytes32 commitment, uint64 validTo, uint64 blockTimestamp)',
-    'error DurationTooShort(uint64 duration, uint64 minDuration)',
-    'error NameNotAvailable(string label)',
-    'error NotValid(string label)',
-    'error PaymentTokenNotSupported(address paymentToken)',
-    'error SafeERC20FailedOperation(address token)',
-    'error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed)',
-    'error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed)',
-  ]),
-]
+const registrationErrors = parseAbi([
+  'error CommitmentTooNew(bytes32 commitment, uint64 validFrom, uint64 blockTimestamp)',
+  'error CommitmentTooOld(bytes32 commitment, uint64 validTo, uint64 blockTimestamp)',
+  'error DurationTooShort(uint64 duration, uint64 minDuration)',
+  'error NameNotAvailable(string label)',
+  'error NotValid(string label)',
+  'error PaymentTokenNotSupported(address paymentToken)',
+  'error SafeERC20FailedOperation(address token)',
+  'error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed)',
+  'error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed)',
+])
 
 /** Decodes the custom error name and args from a contract revert */
 export function getRevertError(err: unknown) {
