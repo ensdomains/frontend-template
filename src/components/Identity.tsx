@@ -17,16 +17,14 @@ import { Spinner } from './ui'
 export function Identity({
   address,
   name: knownName,
-  isLoading,
 }: {
   address: Address
   name?: string | null
-  isLoading?: boolean
 }) {
   const { chainId } = useNetwork()
   const primary = usePrimaryName(knownName ? undefined : address)
   const name = knownName ?? primary.data
-  const loading = isLoading || (!knownName && primary.isLoading)
+  const loading = !knownName && primary.isLoading
 
   return (
     <span {...styles.chip()} title={address}>

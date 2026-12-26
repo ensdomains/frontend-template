@@ -24,8 +24,8 @@ import { ensExplorerUrl, sepolia } from '../lib/chains'
 import { formatAmount } from '../lib/format'
 import { useNetwork } from '../lib/network'
 import {
+  PAYMENT_TOKENS,
   getPaymentToken,
-  getPaymentTokens,
   type PaymentToken,
   type PaymentTokenInfo,
   type TxKind,
@@ -79,7 +79,7 @@ function RegistrationForm({
   const [walletModalOpen, setWalletModalOpen] = useState(false)
   const [nameInput, setNameInput] = useState('')
   const [yearsInput, setYearsInput] = useState('1')
-  const tokens = getPaymentTokens(chainId)
+  const tokens = PAYMENT_TOKENS[chainId]
   const [tokenChoice, setToken] = useState<PaymentToken>('usdc')
   // Ask the wallet about batching now, so the answer is cached when the
   // registration starts and its step titles don't change after they render
@@ -351,15 +351,11 @@ function RegistrationFlow({
 
       {state.needsRecord && !state.txStatus && !state.error ? (
         <Button onClick={register}>Set {name}'s address</Button>
-      ) : state.phase === 'wait' && ready && !state.error ? (
+      ) : ready && !state.error ? (
         <Button onClick={register}>Register {name}</Button>
       ) : state.error ? (
         <Button
-          onClick={
-            state.phase === 'register' || (state.phase === 'wait' && ready)
-              ? register
-              : start
-          }
+          onClick={state.phase === 'register' || ready ? register : start}
         >
           Try again
         </Button>

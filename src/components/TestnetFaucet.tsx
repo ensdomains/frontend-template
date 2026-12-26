@@ -43,7 +43,7 @@ function MintButton({ token }: { token: PaymentTokenInfo }) {
   const [status, setStatus] = useState<string>()
   const [pending, setPending] = useState(false)
 
-  const canMint = !!address && isOnNetwork && client.chain.id === sepolia.id
+  const canMint = !!address && isOnNetwork
   // Same footprint as the faucet link, so switching tokens doesn't shift
   if (!canMint) {
     return (

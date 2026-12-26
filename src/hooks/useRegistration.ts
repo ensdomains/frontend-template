@@ -81,7 +81,6 @@ export type RegistrationState = {
   /** False when progress can't be saved, so a reload would lose it */
   persisted?: boolean
   error?: string
-  hashes: { commit?: Hash; register?: Hash }
   /** The transactions in each step, once known */
   txs: { setup?: TxProgress[]; register?: TxProgress[] }
 }
@@ -247,7 +246,6 @@ export function useRegistration(params: RegistrationParams) {
   const client = useEnsClient(params.chainId)
   const [state, setState] = useState<RegistrationState>({
     phase: 'idle',
-    hashes: {},
     txs: {},
   })
   const running = useRef(false)
@@ -530,23 +528,15 @@ export function useRegistration(params: RegistrationParams) {
       if (draft.batch?.step === 'register') {
         // A register batch sent before a reload: finish it, never resend
         update({ phase: 'register', batched: true, txStatus: 'confirm' })
-        const registerHash = await finishBatch(draft.batch.id)
+        await finishBatch(draft.batch.id)
         saveDraft(undefined)
-        update({
-          phase: 'done',
-          txStatus: undefined,
-          hashes: { commit: draft.commitHash, register: registerHash },
-        })
+        update({ phase: 'done', txStatus: undefined })
         return
       }
 
       if (draft.registerHash) {
         // Registered before a reload; only the address record is left
-        update({
-          phase: 'register',
-          needsRecord: true,
-          hashes: { register: draft.registerHash },
-        })
+        update({ phase: 'register', needsRecord: true })
         planTxs('register', ['register', 'record'], ['register'])
         return
       }
@@ -619,7 +609,6 @@ export function useRegistration(params: RegistrationParams) {
         saveDraft({ ...draftRef.current!, commitHash })
       }
 
-      update({ hashes: { commit: draftRef.current?.commitHash } })
       calls ??= await getRegistrationCalls(client, setup)
       await waitForCommitment(calls.registerWrite)
     } catch (err) {
@@ -663,16 +652,11 @@ export function useRegistration(params: RegistrationParams) {
           throw new Error('Your commitment landed. Wait for it, then register')
         }
         saveDraft(undefined)
-        update({
-          phase: 'done',
-          txStatus: undefined,
-          hashes: { commit: draft.commitHash, register: hash },
-        })
+        update({ phase: 'done', txStatus: undefined })
         return
       }
-      let registerHash = draft?.registerHash
 
-      if (registerHash) {
+      if (draft?.registerHash) {
         // Registered earlier, but setting the record didn't finish. Built
         // without a price lookup, which reverts once the name is registered.
         planTxs('register', ['register', 'record'], ['register'])
@@ -689,7 +673,7 @@ export function useRegistration(params: RegistrationParams) {
         if (await supportsAtomicBatch(params.chainId)) {
           // Approve if still needed, register, and set the record, all in
           // one confirmation
-          registerHash = await sendBatch(
+          await sendBatch(
             [...(calls.approve ? [calls.approve] : []), ...calls.register],
             'register'
           )
@@ -702,18 +686,14 @@ export function useRegistration(params: RegistrationParams) {
           ])
           if (calls.approve) await send(calls.approve, 'register', 'approve')
           // Saved as soon as it lands, so the record can be retried
-          registerHash = await send(registerCall, 'register', 'register')
+          await send(registerCall, 'register', 'register')
           update({ needsRecord: true })
           await send(setAddressCall, 'register', 'record')
         }
       }
 
       saveDraft(undefined)
-      update({
-        phase: 'done',
-        txStatus: undefined,
-        hashes: { commit: draft?.commitHash, register: registerHash },
-      })
+      update({ phase: 'done', txStatus: undefined })
     } catch (err) {
       if (err instanceof FlowClosedError) return
       update({ error: getErrorMessage(err), txStatus: undefined })
@@ -739,7 +719,7 @@ export function useRegistration(params: RegistrationParams) {
   const reset = useCallback(() => {
     if (running.current) return
     if (!hasProgress(draftRef.current)) saveDraft(undefined)
-    setState({ phase: 'idle', hashes: {}, txs: {} })
+    setState({ phase: 'idle', txs: {} })
   }, [saveDraft])
 
   return { state, start, register, reset }

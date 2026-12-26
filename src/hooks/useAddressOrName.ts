@@ -1,10 +1,10 @@
 import { type Address, getAddress, isAddress } from 'viem'
 import { normalize } from 'viem/ens'
-import { useEnsAddress, useEnsName } from 'wagmi'
+import { useEnsAddress } from 'wagmi'
 
-import { normalizedOrNull } from '../lib/format'
 import { useNetwork } from '../lib/network'
 import { useDebounce } from './useDebounce'
+import { usePrimaryName } from './usePrimaryName'
 
 export type ResolvedInput = {
   address: Address
@@ -49,11 +49,7 @@ export function useAddressOrName(input: string) {
       : undefined
 
   // For a pasted address, show its primary name too
-  const reverse = useEnsName({
-    address,
-    chainId,
-    query: { enabled: !!address && isValidAddress, select: normalizedOrNull },
-  })
+  const reverse = usePrimaryName(isValidAddress ? address : undefined)
 
   const isLoading = input.trim() !== debounced || forward.isLoading
   const error =

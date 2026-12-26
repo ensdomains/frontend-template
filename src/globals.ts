@@ -2,7 +2,7 @@ import { global } from 'zyzz/web'
 
 // Colors and type follow the ENS brand guidelines (ens.domains/brand).
 // ABC Monument Grotesk and ABC Marist are licensed fonts that can't be
-// redistributed, so free stand-ins load from Google Fonts. Self-hosting the
+// redistributed, so free stand-ins are bundled in main.tsx. Self-hosting the
 // licensed files with matching @font-face names will take precedence.
 global({
   ':root': {
